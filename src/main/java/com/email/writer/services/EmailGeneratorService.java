@@ -41,15 +41,6 @@ public class EmailGeneratorService {
 				);
 		
 		
-		//Do request and get response
-//		String response = webClient.post()
-//				.uri(geminiApiUrl + geminiApiKey)
-//				.header("Content-Type","Application/json")
-//				.bodyValue(requestBody)
-//				.retrieve()
-//				.bodyToMono(String.class)
-//				.block();
-		
 		String response = webClient.post()
 		        .uri(geminiApiUrl)
 		        .header("x-goog-api-key", geminiApiKey)
@@ -59,38 +50,7 @@ public class EmailGeneratorService {
 		        .bodyToMono(String.class)
 		        .block();
 		
-//		String response;
-//
-//		try {
-//		    long startTime = System.currentTimeMillis();
-//
-//		    response = webClient.post()
-//		            .uri(geminiApiUrl)
-//		            .header("x-goog-api-key", geminiApiKey)
-//		            .header("Content-Type", "application/json")
-//		            .bodyValue(requestBody)
-//		            .retrieve()
-//		            .bodyToMono(String.class)
-//		            .block();
-//
-//		    System.out.println("Gemini response time: "
-//		            + (System.currentTimeMillis() - startTime) + " ms");
-//
-//		} catch (org.springframework.web.reactive.function.client
-//		        .WebClientResponseException e) {
-//
-//		    System.err.println("Gemini HTTP status: " + e.getStatusCode());
-//		    System.err.println("Gemini error response: " + e.getResponseBodyAsString());
-//
-//		    throw e;
-//		}
-		
-		
-		//return a extract response
-		
 		return extractResponseContent(response);
-		
-
 	}
 	
 
